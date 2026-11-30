@@ -2,14 +2,14 @@
 
 # ENgrid: page template framework for Engaging Networks
 
-ENgrid is a free, open-source set of page templates for [Engaging Networks](https://www.engagingnetworks.net/) (EN). You keep building pages in Page Builder the way you do today, and ENgrid adds 150+ features and enhancements that Engaging Networks pages don't have out of the box.
+ENgrid is a free, open-source set of page templates for [Engaging Networks](https://www.engagingnetworks.net/) (EN). You build pages on ENgrid's layouts in Page Builder, and get 150+ features and enhancements that Engaging Networks pages don't have out of the box.
 
 A donation page that loads slowly, fails with a screen reader, or makes a returning donor retype their address loses gifts you already paid to earn. More than 30 organizations run their donation, advocacy and event pages on ENgrid.
 
 | At a glance | |
 | --- | --- |
 | Cost | Free to use, change and share |
-| Where you work | Engaging Networks Page Builder, the same as today |
+| Where you work | Engaging Networks Page Builder, on ENgrid's page layouts |
 | Who uses it day to day | Content admins. You need a developer for setup only |
 | What's included | 71 features, 82 enhancements and 17 integration capabilities across nine services |
 | Who maintains it | [4Site Studios](https://www.4sitestudios.com/engaging-networks/?ms=github), since 2017 |
@@ -160,7 +160,7 @@ ENgrid is released under [The Unlicense](https://github.com/4site-interactive-st
 
 ### Does ENgrid replace Page Builder?
 
-No. ENgrid is the page template your Engaging Networks pages use. You still log in to Engaging Networks and build pages in Page Builder the same way.
+No. ENgrid is the page template your Engaging Networks pages use. You still log in to Engaging Networks and build pages in Page Builder, but you build them on ENgrid's templates, with their own layouts and page sections.
 
 ### Do we need a developer?
 
