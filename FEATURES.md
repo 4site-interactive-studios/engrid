@@ -2,7 +2,7 @@
 
 This is the full list behind the summary in the [README](README.md). Developers can find how to turn each one on in [DEVELOPERS.md](DEVELOPERS.md#how-to-turn-each-feature-on).
 
-ENgrid has 71 features and 82 enhancements, plus 17 integration capabilities across nine services. All of them are listed below.
+ENgrid has 71 features and 83 enhancements, plus 17 integration capabilities across nine services. All of them are listed below.
 
 - **Feature**: something Engaging Networks (EN) pages can't do natively
 - **Enhancement**: something Engaging Networks does that ENgrid improves or fixes
@@ -11,7 +11,7 @@ ENgrid has 71 features and 82 enhancements, plus 17 integration capabilities acr
 
 | Category | Features | Enhancements | Integrations | Total |
 | --- | --- | --- | --- | --- |
-| [Donations and payments](#donations-and-payments) | 11 | 20 | 5 | 36 |
+| [Donations and payments](#donations-and-payments) | 11 | 21 | 5 | 37 |
 | [Upsells and conversion](#upsells-and-conversion) | 7 | 1 | 0 | 8 |
 | [Personalization and conditional content](#personalization-and-conditional-content) | 17 | 0 | 0 | 17 |
 | [Forms and fields](#forms-and-fields) | 10 | 9 | 0 | 19 |
@@ -24,7 +24,7 @@ ENgrid has 71 features and 82 enhancements, plus 17 integration capabilities acr
 | [Analytics and tracking](#analytics-and-tracking) | 0 | 0 | 8 | 8 |
 | [Branding and theming](#branding-and-theming) | 2 | 6 | 0 | 8 |
 | [Page Builder tools](#page-builder-tools) | 2 | 0 | 0 | 2 |
-| **Total** | **71** | **82** | **17** | **170** |
+| **Total** | **71** | **83** | **17** | **171** |
 
 ### Donations and payments
 
@@ -60,6 +60,7 @@ Donors see the right amounts, pay the way they prefer, and hit fewer dead ends.
 | Premium block styling | Restyles EN's premium gift block to match your brand | Enhancement | On by default |
 | Stripe bank modal submit fix | Makes the submit button clickable again when the donor closes Stripe's bank connection window (Stripe Financial Connections) | Enhancement | On by default |
 | Wallet fallback to card | Switches to card payment when the selected digital wallet does not load | Enhancement | On by default |
+| Bank account (ACH) show-if class | The `showif-ach-available` class hides an element unless the page has all three EN bank account fields: `supporter.bankAccountType`, `supporter.bankRoutingNumber` and `supporter.bankAccountNumber`. Use it on a Bank Account payment button in a shared code block so the button only appears on pages that have those fields. It works without the page template's digital wallet attribute, which the other payment show-if classes need | Enhancement | On by default |
 | Supporter Hub card update shortcut | Clicking into the card field opens EN's update card steps | Enhancement | On by default |
 | Supporter Hub currency label fix | Corrects currency labels in Supporter Hub pop-up panels | Enhancement | On by default |
 | Supporter Hub duplicate submit guard | Stops a second submit while the first is still processing | Enhancement | On by default |

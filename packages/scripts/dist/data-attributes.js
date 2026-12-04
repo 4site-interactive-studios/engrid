@@ -15,6 +15,12 @@ export class DataAttributes {
         else {
             ENGrid.setBodyData("apple-pay-available", "false");
         }
+        const achAvailable = [
+            "supporter.bankAccountType",
+            "supporter.bankRoutingNumber",
+            "supporter.bankAccountNumber",
+        ].every((fieldName) => document.querySelector(`[name="${fieldName}"]`));
+        ENGrid.setBodyData("payment-type-option-ach", achAvailable ? "true" : "false");
         // Add the Page Type as a Data Attribute on the Body Tag
         if (ENGrid.checkNested(window, "pageJson", "pageType")) {
             ENGrid.setBodyData("page-type", window.pageJson.pageType);
