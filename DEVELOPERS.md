@@ -115,6 +115,7 @@ Issues and pull requests are welcome at [github.com/4site-interactive-studios/en
 | Premium block styling | Premium pages | `premium-gift.ts`, `_engrid-premiums.scss` |
 | Stripe bank modal submit fix | Always on | `stripe-financial-connections.ts` |
 | Wallet fallback to card | Always on | `digital-wallets.ts` |
+| Bank account (ACH) show-if class | Always on; add the `showif-ach-available` class | `data-attributes.ts`, `_engrid-digital-wallets.scss` |
 | Supporter Hub card update shortcut | Supporter Hub pages | `supporter-hub.ts` |
 | Supporter Hub currency label fix | Supporter Hub pages | `supporter-hub.ts` |
 | Supporter Hub duplicate submit guard | Supporter Hub pages | `supporter-hub.ts` |
@@ -152,7 +153,7 @@ Issues and pull requests are welcome at [github.com/4site-interactive-studios/en
 | Conditional content by amount | `showifamount-*` classes | `show-if-amount.ts`, `_engrid-show-if-amount.scss` |
 | Conditional content by question presence | `engrid__supporterquestions{id}-present` / `-absent` | `show-if-present.ts` |
 | Conditional content by frequency | `recurring-frequency-*-show` / `-hide` classes | `_engrid-donations.scss` |
-| Conditional content by payment type | `showif-*` / `hideif-*` payment classes | `_engrid-digital-wallets.scss` |
+| Conditional content by payment type | `showif-*` / `hideif-*` payment classes. `showif-ach-available` is always on and does not need `data-conditonally-hide-show-digital-wallet-elements` on `<body>` | `data-attributes.ts`, `_engrid-digital-wallets.scss` |
 | Conditional content by premium | `showif-has-premium`, `showif-no-premium` | `_engrid-premiums.scss` |
 | Conditional content on the thank-you page | After a completed gift | `thank-you-page-conditional-content.ts` |
 | Sticky prepopulation | `StickyPrepopulation` (off by default) | `sticky-prepopulation.ts` |
