@@ -97,3 +97,4 @@ export * from "./sticky-prepopulation";
 export * from "./preferred-payment-method";
 export * from "./events";
 export * from "./version";
+export * from "./build-info";

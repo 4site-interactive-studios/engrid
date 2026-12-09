@@ -46,6 +46,8 @@ import {
   AddNameToMessage,
   ExpandRegionName,
   AppVersion,
+  getBuildInfo,
+  fetchLatestVersion,
   UrlToForm,
   RequiredIfVisible,
   TidyContact,
@@ -508,6 +510,21 @@ export class App extends ENGrid {
 
     window.EngridVersion = AppVersion;
     this.logger.success(`VERSION: ${AppVersion}`);
+
+    const buildInfo = getBuildInfo();
+    window.EngridStylesVersion = buildInfo.stylesVersion;
+    window.EngridLatestVersion = buildInfo.latestVersion;
+    window.EngridBuildInfo = buildInfo;
+    this.logger.log("BUILD INFO:", buildInfo);
+    // The latest release is checked only in debug mode, so donors never make the request.
+    const debugParam = ENGrid.getUrlParameter("debug");
+    if (ENGrid.debug || debugParam === "true" || debugParam === "log") {
+      fetchLatestVersion().then((latest) => {
+        window.EngridLatestVersion = latest;
+        buildInfo.latestVersion = latest;
+        this.logger.log("LATEST VERSION:", latest ?? "could not be checked");
+      });
+    }
 
     // Window Load
     let onLoad = typeof window.onload === "function" ? window.onload : null;

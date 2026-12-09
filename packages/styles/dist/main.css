@@ -511,6 +511,11 @@ textarea,
   position: absolute;
 }
 
+/* ENGRID VERSION (read by the scripts as window.EngridStylesVersion) */
+:root {
+  --engrid-styles-version: "0.28.14";
+}
+
 /* ENGRID OVERRIDES, TYPOGRAPHY, AND MORE */
 /*
 	############################################################
