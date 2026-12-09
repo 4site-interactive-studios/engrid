@@ -59,6 +59,7 @@ npm run watch
 | Missing page data warning | Console warning when EN's page data is not exposed | Always on |
 | SCSS functions | Helpers for SVG colors and property fallbacks | Build time |
 | Legacy name aliases | Keeps seven renamed CSS properties working | Always on |
+| Build information | Exposes the scripts and styles versions and, in debug mode, the latest ENgrid release | `window.EngridBuildInfo` |
 
 <details>
 <summary>ENgrid by the numbers</summary>
@@ -76,6 +77,18 @@ npm run watch
 Counted from the source at v0.28.12.
 
 </details>
+
+## Build information
+
+ENgrid exposes these values on `window`, next to `window.EngridVersion`. Themes need no setup.
+
+| Global | Value | Source |
+| --- | --- | --- |
+| `EngridStylesVersion` | The engrid-styles version the theme compiled | The `--engrid-styles-version` CSS custom property in engrid-styles |
+| `EngridLatestVersion` | The latest `@4site/engrid-scripts` release | jsDelivr, checked only in debug mode (`Debug` option, `?debug=true` or `?debug=log`) |
+| `EngridBuildInfo` | `{ scriptsVersion, stylesVersion, latestVersion }` | |
+
+A value that is not available is `null`. The latest version is filled in a moment after the page starts, when the check returns.
 
 ## Contributing
 

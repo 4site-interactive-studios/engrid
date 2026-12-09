@@ -122,3 +122,4 @@ export * from "./events";
 
 // Version
 export * from "./version";
+export * from "./build-info";

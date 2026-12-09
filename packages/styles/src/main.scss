@@ -4,6 +4,9 @@
 /* SANITIZE.CSS (INCLUDES NORMALIZE.CSS) */
 @import "sanitize.css/sanitize";
 
+/* ENGRID VERSION (read by the scripts as window.EngridStylesVersion) */
+@import "engrid-version";
+
 /* ENGRID OVERRIDES, TYPOGRAPHY, AND MORE */
 @import "engrid-enpage-overrides";
 @import "engrid-typography";

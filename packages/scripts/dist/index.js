@@ -99,3 +99,4 @@ export * from "./preferred-payment-method";
 export * from "./events";
 // Version
 export * from "./version";
+export * from "./build-info";
