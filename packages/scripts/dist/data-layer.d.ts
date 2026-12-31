@@ -5,6 +5,8 @@ export declare class DataLayer {
     private static instance;
     private encoder;
     private endOfGiftProcessStorageKey;
+    private fieldValueChangeHandler;
+    private documentListenersAttached;
     private giftFields;
     private excludedFields;
     private hashedFields;

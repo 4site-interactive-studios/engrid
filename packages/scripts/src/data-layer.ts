@@ -22,6 +22,10 @@ export class DataLayer {
   private static instance: DataLayer;
   private encoder = new TextEncoder();
   private endOfGiftProcessStorageKey = "ENGRID_END_OF_GIFT_PROCESS_EVENTS";
+  private fieldValueChangeHandler = (e: Event) => {
+    this.handleFieldValueChange(e.currentTarget as HTMLInputElement);
+  };
+  private documentListenersAttached = false;
 
   // pageJson entries related to the gift process
   private giftFields = [
@@ -222,35 +226,55 @@ export class DataLayer {
   }
 
   private attachEventListeners() {
+    const textInputSelector =
+      ".en__component--advrow input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=hidden]):not([unhidden]), .en__component--advrow textarea";
     const textInputs = document.querySelectorAll(
-      ".en__component--advrow input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=hidden]):not([unhidden]), .en__component--advrow textarea"
+      textInputSelector
     ) as NodeListOf<HTMLInputElement>;
 
     textInputs.forEach((el) => {
-      el.addEventListener("blur", (e) => {
-        this.handleFieldValueChange(e.target as HTMLInputElement);
-      });
+      el.addEventListener("blur", this.fieldValueChangeHandler);
     });
 
+    const radioAndCheckboxInputSelector =
+      ".en__component--advrow input[type=checkbox], .en__component--advrow input[type=radio]";
     const radioAndCheckboxInputs = document.querySelectorAll(
-      ".en__component--advrow input[type=checkbox], .en__component--advrow input[type=radio]"
+      radioAndCheckboxInputSelector
     ) as NodeListOf<HTMLInputElement>;
 
     radioAndCheckboxInputs.forEach((el) => {
-      el.addEventListener("change", (e) => {
-        this.handleFieldValueChange(e.target as HTMLInputElement);
-      });
+      el.addEventListener("change", this.fieldValueChangeHandler);
     });
 
+    const selectInputSelector = ".en__component--advrow select";
     const selectInputs = document.querySelectorAll(
-      ".en__component--advrow select"
+      selectInputSelector
     ) as NodeListOf<HTMLInputElement>;
 
     selectInputs.forEach((el) => {
-      el.addEventListener("change", (e) => {
-        this.handleFieldValueChange(e.target as HTMLInputElement);
-      });
+      el.addEventListener("change", this.fieldValueChangeHandler);
     });
+
+    if (this.documentListenersAttached) return;
+    this.documentListenersAttached = true;
+
+    const addDocumentListener = (type: "blur" | "change", selector: string) => {
+      // Capture hooks up rebuilt fields before their first event, even when it does not bubble.
+      document.addEventListener(
+        type,
+        (e) => {
+          const el = e.target;
+          if (el instanceof Element && el.matches(selector)) {
+            el.addEventListener(type, this.fieldValueChangeHandler);
+          }
+        },
+        true
+      );
+    };
+
+    addDocumentListener("blur", textInputSelector);
+    addDocumentListener("change", radioAndCheckboxInputSelector);
+    addDocumentListener("change", selectInputSelector);
   }
 
   private async handleFieldValueChange(
